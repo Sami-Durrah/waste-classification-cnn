@@ -18,6 +18,16 @@ SAMPLES = ["plastic_bottle.jpg", "vegetable_scraps.jpg", "glass_bottle.jpg", "fo
 SAMPLES_DIR = HERE / "samples"
 
 st.set_page_config(page_title="Waste Classification", layout="wide")
+# Right-to-left layout for the Arabic interface; inputs, code, tables and sliders stay left-to-right
+st.markdown("""<style>
+.stApp, [data-testid="stSidebar"] { direction: rtl; }
+.stApp h1, .stApp h2, .stApp h3, .stApp p, .stApp li, .stApp label { text-align: right; }
+.stApp input, .stApp textarea, .stApp code, .stApp pre, .stApp [data-baseweb="select"],
+.stApp [data-testid="stDataFrame"], .stApp [data-testid="stTable"], .stApp [data-testid="stSlider"],
+.stApp [data-testid="stFileUploaderDropzone"], .stApp [data-testid="stVegaLiteChart"], .stApp video { direction: ltr; }
+[data-baseweb="tab-highlight"] { display: none; }
+[data-baseweb="tab"][aria-selected="true"] { box-shadow: inset 0 -2px 0 #ff4b4b; }
+</style>""", unsafe_allow_html=True)
 st.title("تصنيف النفايات بشبكة CNN")
 st.caption("شبكة CNN مبنية من الصفر (3 طبقات Conv) ومتدرّبة على 24,705 صورة. دقة الاختبار 91.3%، و AUC 0.97.")
 
